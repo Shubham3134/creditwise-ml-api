@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: creditwise-ml-api
+  datasource:
+    url: jdbc:h2:mem:creditwise;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080
+
+creditwise:
+  jwt:
+    # Override in production with a long random value: export JWT_SECRET=...
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789-abcdefghijklmnop}
+    expiration-ms: 3600000
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  model:
+    data: classpath:data/credit_data.csv
+    seed: 42
+  llm:
+    # openai | ollama | none  (none = template explanations, no API key needed)
+    provider: ${LLM_PROVIDER:none}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-4o-mini}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model: ${OLLAMA_MODEL:llama3.2}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
